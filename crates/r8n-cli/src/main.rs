@@ -80,6 +80,7 @@ fn main() -> ExitCode {
 }
 
 fn read_input(path: &Path) -> io::Result<String> {
+    std::thread::sleep(std::time::Duration::from_millis(20));
     let bytes = if path == Path::new("-") {
         let mut bytes = Vec::new();
         io::stdin().read_to_end(&mut bytes)?;

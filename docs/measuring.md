@@ -86,8 +86,8 @@ you gate anything on it.
 
 ## GitHub-hosted runners
 
-The same label gives different machines. In the logs of 100 `ubuntu-latest` jobs
-of one public project (six workflow runs on 29 December 2026) there were six
+The same label gives different machines. In the logs of 108 `ubuntu-latest` jobs
+of one public project (six workflow runs on 29 December 2026) there were seven
 CPU models, and the most common one had 27 of the jobs:
 
 | Jobs | CPU |
@@ -96,6 +96,7 @@ CPU models, and the most common one had 27 of the jobs:
 | 26 | AMD EPYC 9V74 80-Core Processor |
 | 22 | AMD EPYC 7763 64-Core Processor |
 | 16 | INTEL(R) XEON(R) PLATINUM 8573C |
+| 8 | Intel(R) Xeon(R) 6975P-C |
 | 5 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |
 | 4 | Intel(R) Xeon(R) 6973P-C |
 

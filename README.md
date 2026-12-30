@@ -228,7 +228,7 @@ Timings from different machines are not comparable, so r8n compares the
   pull request that lands on a different runner type passes whatever it does.
   Exit 2 then means "measure again", not "slower".
 - Best is to measure both sides in the same job, as `compare-refs.sh` does.
-  Hosted runners of one label have different CPUs ([six in 100
+  Hosted runners of one label have different CPUs ([seven in 108
   jobs](https://github.com/r8n-labs/r8n/blob/main/docs/measuring.md#github-hosted-runners)), so a baseline stored by an earlier job will
   often be refused.
 - Leave it out for a quick look at files from different machines.

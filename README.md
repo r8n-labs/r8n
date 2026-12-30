@@ -326,3 +326,5 @@ cargo clippy --workspace --all-targets -- -D warnings
 
 Licensed under either of [Apache License, Version 2.0](https://github.com/r8n-labs/r8n/blob/main/LICENSE-APACHE) or
 [MIT license](https://github.com/r8n-labs/r8n/blob/main/LICENSE-MIT) at your option.
+
+<!-- CI check: a change without effect on performance -->

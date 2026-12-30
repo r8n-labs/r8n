@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "measurements": [
+    { "benchmark": "sort/10k", "metric": "duration", "unit": "us", "direction": "lower_is_better", "samples": [412.1, 409.8, 415.3] }
+  ]
+}

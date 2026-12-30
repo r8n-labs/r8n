@@ -1,0 +1,326 @@
+{
+  "baseline": {
+    "branch": null,
+    "environment": {
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763",
+      "os": "linux"
+    },
+    "revision": null,
+    "timestamp": null
+  },
+  "comparability": {
+    "differences": [],
+    "must_match": [
+      "os",
+      "arch",
+      "cpu"
+    ],
+    "other_differences": [],
+    "status": "same",
+    "unchecked": []
+  },
+  "current": {
+    "branch": null,
+    "environment": {
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763",
+      "os": "linux"
+    },
+    "revision": null,
+    "timestamp": null
+  },
+  "gate": {
+    "fail_on": "regression",
+    "failing": [
+      {
+        "benchmark": "binary/app",
+        "metric": "m"
+      },
+      {
+        "benchmark": "latency",
+        "metric": "m"
+      }
+    ],
+    "low_confidence": "warn",
+    "overrides": [
+      {
+        "benchmark": "binary/app",
+        "fail_on": "regression",
+        "low_confidence": "fail",
+        "metric": "m"
+      },
+      {
+        "benchmark": "latency",
+        "fail_on": "inconclusive",
+        "low_confidence": "warn",
+        "metric": "m"
+      }
+    ],
+    "passed": false,
+    "warned": [
+      {
+        "benchmark": "plain/on-the-threshold",
+        "metric": "m"
+      },
+      {
+        "benchmark": "synth/core",
+        "metric": "m"
+      }
+    ]
+  },
+  "r8n_version": "<version>",
+  "report_version": 1,
+  "results": [
+    {
+      "baseline": {
+        "cv": null,
+        "max": 1048576.0,
+        "mean": 1048576.0,
+        "median": 1048576.0,
+        "min": 1048576.0,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "binary/app",
+      "change": {
+        "absolute": 52429.0,
+        "relative": 0.05000019073486328
+      },
+      "confidence": "low",
+      "current": {
+        "cv": null,
+        "max": 1101005.0,
+        "mean": 1101005.0,
+        "median": 1101005.0,
+        "min": 1101005.0,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "insufficient_samples",
+          "message": "1 baseline and 1 current samples; a statistical test needs 5 on each side, so this is judged by threshold only"
+        }
+      ],
+      "status": "regression",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.01
+      },
+      "unit": "B"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": 10.0,
+        "mean": 10.0,
+        "median": 10.0,
+        "min": 10.0,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "flaky/net",
+      "change": null,
+      "confidence": "none",
+      "current": {
+        "cv": null,
+        "max": 90.0,
+        "mean": 90.0,
+        "median": 90.0,
+        "min": 90.0,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [],
+      "status": "ignored",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": 0.11534671426320141,
+        "max": 118.0,
+        "mean": 103.19999999999999,
+        "median": 100.0,
+        "min": 90.0,
+        "n": 5,
+        "stddev": 11.903780911962384
+      },
+      "benchmark": "latency",
+      "change": {
+        "absolute": 10.0,
+        "relative": 0.1
+      },
+      "confidence": "none",
+      "current": {
+        "cv": 0.08477499495262356,
+        "max": 120.0,
+        "mean": 109.2,
+        "median": 110.0,
+        "min": 96.0,
+        "n": 5,
+        "stddev": 9.257429448826493
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_significant"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "high_variance",
+          "message": "baseline cv 11.5% is more than half the 5.0% threshold; noise alone may cross it"
+        },
+        {
+          "code": "high_variance",
+          "message": "current cv 8.5% is more than half the 5.0% threshold; noise alone may cross it"
+        }
+      ],
+      "status": "inconclusive",
+      "test": {
+        "alpha": 0.01,
+        "method": "exact",
+        "name": "mann_whitney_u",
+        "p_value": 0.42063492063492064,
+        "u": 17.0
+      },
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": 1.0,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": 0.8,
+        "mean": 0.8,
+        "median": 0.8,
+        "min": 0.8,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "plain/on-the-threshold",
+      "change": {
+        "absolute": 0.039999999999999925,
+        "relative": 0.049999999999999906
+      },
+      "confidence": "low",
+      "current": {
+        "cv": null,
+        "max": 0.84,
+        "mean": 0.84,
+        "median": 0.84,
+        "min": 0.84,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "insufficient_samples",
+          "message": "1 baseline and 1 current samples; a statistical test needs 5 on each side, so this is judged by threshold only"
+        }
+      ],
+      "status": "regression",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": -0.02,
+        "mean": -0.02,
+        "median": -0.02,
+        "min": -0.02,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "synth/core",
+      "change": {
+        "absolute": -0.15000000000000002,
+        "relative": -7.500000000000001
+      },
+      "confidence": "low",
+      "current": {
+        "cv": null,
+        "max": -0.17,
+        "mean": -0.17,
+        "median": -0.17,
+        "min": -0.17,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "higher_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "direction_overridden",
+          "message": "the baseline file says lower_is_better, but the policy says higher_is_better"
+        },
+        {
+          "code": "direction_overridden",
+          "message": "the current file says lower_is_better, but the policy says higher_is_better"
+        },
+        {
+          "code": "insufficient_samples",
+          "message": "1 baseline and 1 current samples; a statistical test needs 5 on each side, so this is judged by threshold only"
+        }
+      ],
+      "status": "regression",
+      "test": null,
+      "threshold": {
+        "kind": "absolute",
+        "value": 0.05
+      },
+      "unit": "ns"
+    }
+  ],
+  "summary": {
+    "ignored": 1,
+    "improvement": 0,
+    "inconclusive": 1,
+    "invalid": 0,
+    "missing": 0,
+    "new": 0,
+    "regression": 3,
+    "total": 5,
+    "unchanged": 0
+  }
+}

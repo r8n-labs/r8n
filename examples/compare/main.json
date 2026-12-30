@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "revision": "a1b2c3d",
+  "branch": "main",
+  "environment": { "os": "linux", "arch": "x86_64", "cpu": "AMD EPYC 7763" },
+  "measurements": [
+    { "benchmark": "app/release", "metric": "size", "unit": "B", "direction": "lower_is_better", "value": 4194304 },
+    { "benchmark": "parser/large_file", "metric": "duration", "unit": "ms", "direction": "lower_is_better",
+      "samples": [181.8, 182.3, 180.9, 183.1, 181.7, 182.0, 182.6, 181.4, 183.9, 182.2] },
+    { "benchmark": "parser/large_file", "metric": "peak_memory", "unit": "MB", "direction": "lower_is_better", "value": 81.2 },
+    { "benchmark": "alloc/small", "metric": "duration", "unit": "ns", "direction": "lower_is_better",
+      "samples": [91.2, 91.5, 90.8, 91.9, 91.1] },
+    { "benchmark": "http/users", "metric": "throughput", "unit": "req/s", "direction": "higher_is_better", "value": 1520 },
+    { "benchmark": "legacy/xml", "metric": "duration", "unit": "ms", "direction": "lower_is_better", "samples": [40.1, 40.3, 39.9] }
+  ]
+}

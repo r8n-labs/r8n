@@ -1,0 +1,1 @@
+{ "schema_version": 1, "environment": { "os": "linux", "cpu_count": 8 }, "measurements": [ { "benchmark": "b", "metric": "m", "unit": "ms", "value": 1 } ] }

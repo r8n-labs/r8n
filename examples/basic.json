@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "revision": "3f2a9c1",
+  "branch": "feature/fast-parser",
+  "timestamp": "2026-12-21T10:30:00Z",
+  "environment": {
+    "os": "linux",
+    "arch": "x86_64",
+    "cpu": "AMD EPYC 7763",
+    "rustc": "1.93.0",
+    "runner": "github-hosted"
+  },
+  "measurements": [
+    {
+      "benchmark": "parser/large_file",
+      "metric": "duration",
+      "unit": "ms",
+      "direction": "lower_is_better",
+      "samples": [181.8, 182.3, 180.9, 183.1, 181.7, 182.0, 182.6, 181.4, 183.9, 182.2]
+    },
+    {
+      "benchmark": "parser/large_file",
+      "metric": "peak_memory",
+      "unit": "MB",
+      "direction": "lower_is_better",
+      "value": 81.2
+    },
+    {
+      "benchmark": "http/users",
+      "metric": "throughput",
+      "unit": "req/s",
+      "direction": "higher_is_better",
+      "samples": [1518, 1524, 1511, 1529, 1520]
+    }
+  ]
+}

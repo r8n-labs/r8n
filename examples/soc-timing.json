@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "revision": "a1b2c3d",
+  "environment": { "tool": "synth-flow", "tool_version": "2026.1", "corner": "ss_0p72v_125c" },
+  "measurements": [
+    { "benchmark": "synth/cpu_core", "metric": "worst_negative_slack", "unit": "ns", "direction": "higher_is_better", "value": -0.02 },
+    { "benchmark": "synth/cpu_core", "metric": "cell_area", "unit": "um2", "direction": "lower_is_better", "value": 182340.5 },
+    { "benchmark": "synth/cpu_core", "metric": "runtime", "unit": "s", "direction": "lower_is_better", "value": 1834 }
+  ]
+}

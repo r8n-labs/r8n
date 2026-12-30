@@ -1,0 +1,158 @@
+{
+  "machine_info": {
+    "node": "host",
+    "processor": "arm",
+    "machine": "arm64",
+    "python_compiler": "Clang 22.1.3 ",
+    "python_implementation": "CPython",
+    "python_implementation_version": "3.12.14",
+    "python_version": "3.12.14",
+    "python_build": [
+      "main",
+      "Sep  1 2026 14:09:38"
+    ],
+    "release": "25.3.0",
+    "system": "Darwin",
+    "cpu": {
+      "python_version": "3.12.14.final.0 (64 bit)",
+      "cpuinfo_version": [
+        10,
+        1,
+        1
+      ],
+      "cpuinfo_version_string": "10.1.1",
+      "arch": "ARM_8",
+      "bits": 64,
+      "count": 10,
+      "arch_string_raw": "arm64",
+      "brand_raw": "Apple M1 Pro"
+    }
+  },
+  "commit_info": {
+    "id": "4c6f79194030195a03bbb3760cc51acf16412976",
+    "time": "2026-12-22T16:30:27+09:00",
+    "author_time": "2026-12-22T16:30:27+09:00",
+    "dirty": false,
+    "project": "demo",
+    "branch": "main"
+  },
+  "benchmarks": [
+    {
+      "group": null,
+      "name": "test_fib[n=10]",
+      "fullname": "test_demo.py::test_fib[n=10]",
+      "params": {
+        "n": 10
+      },
+      "param": "n=10",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 0.000005,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.000004966599954059348,
+        "max": 0.000005341799987945706,
+        "mean": 0.0000050345713264375395,
+        "stddev": 1.361616213923544E-7,
+        "rounds": 7,
+        "median": 0.000004983399412594735,
+        "iqr": 2.9249713406897573E-8,
+        "q1": 0.000004975000047124923,
+        "q3": 0.00000500424976053182,
+        "iqr_outliers": 1,
+        "stddev_outliers": 1,
+        "outliers": "1;1",
+        "ld15iqr": 0.000004966599954059348,
+        "hd15iqr": 0.0000050083996029570695,
+        "ops": 198626.6426992106,
+        "total": 0.000035241999285062775,
+        "iterations": 5
+      }
+    },
+    {
+      "group": null,
+      "name": "test_fib[a/b [x]]",
+      "fullname": "test_demo.py::test_fib[a/b [x]]",
+      "params": {
+        "n": 15
+      },
+      "param": "a/b [x]",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 0.000005,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.00005501659979927354,
+        "max": 0.00005731659985031001,
+        "mean": 0.00005555708578737852,
+        "stddev": 8.303147077687426E-7,
+        "rounds": 7,
+        "median": 0.00005518320031114854,
+        "iqr": 6.957005098229247E-7,
+        "q1": 0.00005502709991560551,
+        "q3": 0.00005572280042542843,
+        "iqr_outliers": 1,
+        "stddev_outliers": 1,
+        "outliers": "1;1",
+        "ld15iqr": 0.00005501659979927354,
+        "hd15iqr": 0.000055783200514269994,
+        "ops": 17999.50421854525,
+        "total": 0.00038889960051164963,
+        "iterations": 5
+      }
+    },
+    {
+      "group": null,
+      "name": "test_method",
+      "fullname": "test_demo.py::TestGroup::test_method",
+      "params": null,
+      "param": null,
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 0.000005,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.000012983199849259108,
+        "max": 0.000013575000048149377,
+        "mean": 0.000013080942777118513,
+        "stddev": 2.1999164638256835E-7,
+        "rounds": 7,
+        "median": 0.000012983399938093498,
+        "iqr": 6.444988684961776E-8,
+        "q1": 0.000012983399938093498,
+        "q3": 0.000013047849824943115,
+        "iqr_outliers": 1,
+        "stddev_outliers": 1,
+        "outliers": "1;1",
+        "ld15iqr": 0.000012983199849259108,
+        "hd15iqr": 0.000013066599785815925,
+        "ops": 76447.08925332378,
+        "total": 0.00009156659943982959,
+        "iterations": 5
+      }
+    }
+  ],
+  "datetime": "2026-12-22T07:30:28.813203+00:00",
+  "version": "5.3.1"
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/r8n-labs/r8n/blob/main/crates/r8n-core/schema/run.v1.json",
+  "title": "r8n result file (schema version 1)",
+  "description": "One benchmark run in one environment. Unknown fields are allowed and ignored by r8n; `r8n validate` warns about them. Optional fields may be null, which means absent.",
+  "type": "object",
+  "required": ["schema_version", "measurements"],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of this schema."
+    },
+    "revision": {
+      "type": ["string", "null"],
+      "description": "Commit SHA or other revision identifier. Shown in reports."
+    },
+    "branch": {
+      "type": ["string", "null"],
+      "description": "Branch name. Shown in reports."
+    },
+    "timestamp": {
+      "type": ["string", "null"],
+      "description": "When the run happened, RFC 3339 recommended. Kept as text."
+    },
+    "environment": {
+      "type": ["object", "null"],
+      "description": "Free-form facts about where the run happened (os, arch, cpu, ...). Used to warn when two runs are not comparable. Values must be strings.",
+      "additionalProperties": { "type": "string" }
+    },
+    "measurements": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/measurement" }
+    }
+  },
+  "$defs": {
+    "measurement": {
+      "type": "object",
+      "description": "Values of one metric of one benchmark. Entries sharing (benchmark, metric) are merged by concatenating samples; their unit and direction must agree.",
+      "required": ["benchmark", "metric", "unit"],
+      "properties": {
+        "benchmark": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Benchmark identifier, matched exactly (case-sensitive). May contain '/' and '.'."
+        },
+        "metric": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Metric name, e.g. duration, throughput, p95_latency."
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unit, compared as an exact string. r8n does not convert units."
+        },
+        "direction": {
+          "enum": ["lower_is_better", "higher_is_better", null],
+          "description": "Which way the metric improves. If absent here and in the config, the metric cannot be judged."
+        },
+        "samples": {
+          "type": ["array", "null"],
+          "minItems": 1,
+          "items": { "type": "number" },
+          "description": "Repeated, independent measurements under the same conditions, preferably in the order they were taken."
+        },
+        "value": {
+          "type": ["number", "null"],
+          "description": "A single measurement; shorthand for samples: [value]."
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["samples"],
+          "properties": { "samples": { "type": "array" }, "value": { "type": "null" } }
+        },
+        {
+          "required": ["value"],
+          "properties": { "value": { "type": "number" }, "samples": { "type": "null" } }
+        }
+      ]
+    }
+  }
+}

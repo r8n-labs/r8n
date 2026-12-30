@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, ${{ matrix.rust }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+        rust: [stable]
+        include:
+          # The rust-version of Cargo.toml.
+          - { os: ubuntu-latest, rust: "1.92.0" }
+          - { os: windows-latest, rust: "1.92.0" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.rust }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+      - run: cargo test --workspace --locked
+      - run: cargo build --release --locked
+      # Exit codes, pipes and what --detect-env says about this very machine.
+      - run: .github/smoke.sh target/release/r8n
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal -c rustfmt -c clippy --no-self-update
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo doc --workspace --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: shellcheck .github/smoke.sh examples/ci/compare-refs.sh
+      # Builds both crates from what would be uploaded; uploads nothing.
+      - run: cargo package --workspace --locked
+
+  # The example for users, on r8n itself. A pull request is compared with its
+  # base; otherwise HEAD is compared with itself, which must pass.
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: sudo apt-get update && sudo apt-get install -y hyperfine
+      - run: cargo install --path crates/r8n-cli --locked
+      - name: a real slowdown must fail
+        run: |
+          hyperfine -N --runs 10 -n nap --export-json a.json 'sleep 0.05'
+          hyperfine -N --runs 10 -n nap --export-json b.json 'sleep 0.06'
+          r8n convert --from hyperfine --detect-env a.json -o base.json
+          r8n convert --from hyperfine --detect-env b.json -o current.json
+          status=0
+          r8n compare base.json current.json --strict-env || status=$?
+          test "$status" = 1
+      - run: examples/ci/compare-refs.sh "$BASE"
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'HEAD' }}

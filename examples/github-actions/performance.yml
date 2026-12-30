@@ -1,0 +1,25 @@
+# Fails a pull request that makes a benchmark slower. Copy to
+# .github/workflows/, copy examples/ci/compare-refs.sh to ci/, and adapt the
+# marked functions in it.
+name: Performance
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the script needs the base commit as well
+      - run: sudo apt-get update && sudo apt-get install -y hyperfine # jq is preinstalled
+      - run: cargo install r8n --locked
+      # Both sides are measured in this one job, because the next job may get
+      # another CPU. The report also appears on the summary page of the run.
+      - run: ci/compare-refs.sh "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}

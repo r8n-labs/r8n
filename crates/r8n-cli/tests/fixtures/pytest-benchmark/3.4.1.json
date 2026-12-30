@@ -1,0 +1,179 @@
+{
+  "machine_info": {
+    "node": "host",
+    "processor": "arm",
+    "machine": "arm64",
+    "python_compiler": "Clang 22.1.3 ",
+    "python_implementation": "CPython",
+    "python_implementation_version": "3.12.14",
+    "python_version": "3.12.14",
+    "python_build": [
+      "main",
+      "Sep  1 2026 14:09:38"
+    ],
+    "release": "25.3.0",
+    "system": "Darwin",
+    "cpu": {
+      "python_version": "3.12.14.final.0 (64 bit)",
+      "cpuinfo_version": [
+        9,
+        0,
+        0
+      ],
+      "cpuinfo_version_string": "9.0.0",
+      "arch": "ARM_8",
+      "bits": 64,
+      "count": 10,
+      "arch_string_raw": "arm64",
+      "brand_raw": "Apple M1 Pro"
+    }
+  },
+  "commit_info": {
+    "id": "4c6f79194030195a03bbb3760cc51acf16412976",
+    "time": "2026-12-22T16:30:27+09:00",
+    "author_time": "2026-12-22T16:30:27+09:00",
+    "dirty": false,
+    "project": "demo",
+    "branch": "main"
+  },
+  "benchmarks": [
+    {
+      "group": null,
+      "name": "test_fib[n=10]",
+      "fullname": "test_demo.py::test_fib[n=10]",
+      "params": {
+        "n": 10
+      },
+      "param": "n=10",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 0.000005,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.000005291599518386647,
+        "max": 0.000005624999903375283,
+        "mean": 0.0000053535143836467925,
+        "stddev": 1.2000359442271206E-7,
+        "rounds": 7,
+        "median": 0.000005308400432113558,
+        "iqr": 8.40063876239549E-9,
+        "q1": 0.000005308199797582347,
+        "q3": 0.000005316600436344743,
+        "iqr_outliers": 2,
+        "stddev_outliers": 1,
+        "outliers": "1;2",
+        "ld15iqr": 0.000005308199615683407,
+        "hd15iqr": 0.000005624999903375283,
+        "ops": 186793.18450225287,
+        "total": 0.00003747460068552755,
+        "data": [
+          0.000005624999903375283,
+          0.000005316600436344743,
+          0.000005316600436344743,
+          0.000005308199615683407,
+          0.000005308200343279168,
+          0.000005308400432113558,
+          0.000005291599518386647
+        ],
+        "iterations": 5
+      }
+    },
+    {
+      "group": null,
+      "name": "test_fib[a/b [x]]",
+      "fullname": "test_demo.py::test_fib[a/b [x]]",
+      "params": {
+        "n": 15
+      },
+      "param": "a/b [x]",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 0.000005,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.00005842500031576492,
+        "max": 0.00005866680003236979,
+        "mean": 0.000058482171360602866,
+        "stddev": 8.685679015036022E-8,
+        "rounds": 7,
+        "median": 0.000058441799774300306,
+        "iqr": 6.480058800661936E-8,
+        "q1": 0.000058435299615666735,
+        "q3": 0.000058500100203673354,
+        "iqr_outliers": 1,
+        "stddev_outliers": 1,
+        "outliers": "1;1",
+        "ld15iqr": 0.00005842500031576492,
+        "hd15iqr": 0.00005866680003236979,
+        "ops": 17099.228307272813,
+        "total": 0.0004093751995242201,
+        "data": [
+          0.00005866680003236979,
+          0.00005851680034538731,
+          0.000058441599685465916,
+          0.00005843319959240034,
+          0.000058441799774300306,
+          0.00005842500031576492,
+          0.00005844999977853149
+        ],
+        "iterations": 5
+      }
+    },
+    {
+      "group": null,
+      "name": "test_method",
+      "fullname": "test_demo.py::TestGroup::test_method",
+      "params": null,
+      "param": null,
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 0.000005,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.000013808199582854286,
+        "max": 0.000013949999993201345,
+        "mean": 0.000013847628516876803,
+        "stddev": 4.780287548413694E-8,
+        "rounds": 7,
+        "median": 0.00001383339986205101,
+        "iqr": 3.114964783890037E-8,
+        "q1": 0.00001381885031150887,
+        "q3": 0.00001384999995934777,
+        "iqr_outliers": 1,
+        "stddev_outliers": 1,
+        "outliers": "1;1",
+        "ld15iqr": 0.000013808199582854286,
+        "hd15iqr": 0.000013949999993201345,
+        "ops": 72214.53108604476,
+        "total": 0.00009693339961813763,
+        "data": [
+          0.000013949999993201345,
+          0.00001383339986205101,
+          0.000013816800492350013,
+          0.00001384999995934777,
+          0.000013824999768985435,
+          0.000013808199582854286,
+          0.00001384999995934777
+        ],
+        "iterations": 5
+      }
+    }
+  ],
+  "datetime": "2026-12-22T07:30:27.851151",
+  "version": "3.4.1"
+}

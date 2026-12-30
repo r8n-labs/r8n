@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "generator": { "name": "my-adapter", "version": "0.3.0" },
+  "measurements": [
+    { "benchmark": "b", "metric": "m", "unit": "ms", "value": 1, "sampels": [1, 2] }
+  ]
+}

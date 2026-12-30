@@ -1,0 +1,1 @@
+{ "schema_version": 1, "measurements": [ { "benchmark": "b", "metric": "m", "unit": "ms", "value": 1 }, { "benchmark": "b", "metric": "m", "unit": "s", "value": 0.001 } ] }

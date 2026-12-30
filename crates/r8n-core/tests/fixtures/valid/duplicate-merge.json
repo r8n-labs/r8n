@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "measurements": [
+    { "benchmark": "parser/large_file", "metric": "duration", "unit": "ms", "direction": "lower_is_better", "samples": [181.8, 182.3] },
+    { "benchmark": "parser/large_file", "metric": "duration", "unit": "ms", "samples": [180.9, 183.1] }
+  ]
+}

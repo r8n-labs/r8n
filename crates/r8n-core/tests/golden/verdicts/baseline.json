@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "revision": "a1b2c3d",
+  "branch": "main",
+  "environment": {"os": "linux", "arch": "x86_64", "cpu": "AMD EPYC 7763"},
+  "measurements": [
+    {"benchmark": "regression/high", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [181.8, 182.3, 180.9, 183.1, 181.7]},
+    {"benchmark": "regression/low-few-samples", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [100]},
+    {"benchmark": "regression/higher-is-better", "metric": "m", "unit": "req/s", "direction": "higher_is_better", "samples": [196.0, 195.1, 197.3, 194.5, 196.8]},
+    {"benchmark": "improvement/high", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [196.0, 195.1, 197.3, 194.5, 196.8]},
+    {"benchmark": "inconclusive/noisy", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [90, 95, 100, 113, 118]},
+    {"benchmark": "inconclusive/shape-change", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 200, 200, 200, 200, 200, 200, 200, 200, 200]},
+    {"benchmark": "unchanged/significant-but-small", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [100, 100.1, 100.2, 100.3, 100.4]},
+    {"benchmark": "unchanged/no-test", "metric": "m", "unit": "MB", "direction": "lower_is_better", "samples": [81.2]},
+    {"benchmark": "unstable/sign-change", "metric": "m", "unit": "ns", "direction": "higher_is_better", "samples": [-0.02]},
+    {"benchmark": "invalid/unit", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [100]},
+    {"benchmark": "invalid/no-direction", "metric": "m", "unit": "ms", "direction": null, "samples": [100]},
+    {"benchmark": "invalid/direction-conflict", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [100]},
+    {"benchmark": "invalid/zero-baseline", "metric": "m", "unit": "count", "direction": "lower_is_better", "samples": [0]},
+    {"benchmark": "invalid/overflow", "metric": "m", "unit": "x", "direction": "lower_is_better", "samples": [-1.7e+308]},
+    {"benchmark": "missing", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [40.1, 40.3, 39.9]}
+  ]
+}

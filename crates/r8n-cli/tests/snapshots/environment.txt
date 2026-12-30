@@ -1,0 +1,22 @@
+baseline: crates/r8n-core/tests/golden/environment/baseline.json
+current:  crates/r8n-core/tests/golden/environment/current.json
+
+!! RUNS ARE NOT COMPARABLE: the environment differs
+!!   cpu: "AMD EPYC 7763" -> "Intel Xeon 8370C"
+!!   not recorded on both sides: arch
+!! Changes may come from the machine, not the code. Confidence is capped at low.
+
+STATUS       BENCHMARK › METRIC     BASELINE     CURRENT    CHANGE  THRESHOLD  CONF       P  GATE
+regression   abs/beyond › slack  -0.02000 ns  -0.1700 ns  -750.00%         5%  low        -  warn
+    - 1 baseline and 1 current samples; a statistical test needs 5 on each side, so this is judged by threshold only
+    - the runs differ in environment (see comparability); the change may come from the machine, not the code
+regression   abs/tested › slack  -0.02000 ns  -0.1700 ns  -750.00%         5%  low   0.0079  warn
+    - baseline cv 39.5% is more than half the 5.0% threshold; noise alone may cross it
+    - current cv 4.7% is more than half the 5.0% threshold; noise alone may cross it
+    - the runs differ in environment (see comparability); the change may come from the machine, not the code
+improvement  abs/within › slack   0.01000 ns  0.02000 ns  +100.00%         5%  low        -  -
+    - 1 baseline and 1 current samples; a statistical test needs 5 on each side, so this is judged by threshold only
+    - the runs differ in environment (see comparability); the change may come from the machine, not the code
+
+3 metrics: 2 regressions, 1 improvement
+PASS  2 warned (low confidence)  (fail-on: regression, low-confidence: warn)

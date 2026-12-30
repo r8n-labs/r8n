@@ -1,0 +1,36 @@
+# r8n compare main.json pr.json --config r8n.toml
+# (r8n.toml in the current directory is picked up without --config)
+#
+# For each setting, the last matching [[metric]] rule that sets it wins, then
+# [defaults] and [gate], then the built-in defaults. Command-line flags beat
+# the whole file. In patterns `*` matches anything, `/` included, and `?` one
+# character; there is no other special character.
+
+[defaults]
+threshold = "5%"        # smallest change that matters
+alpha = 0.05            # significance level of the statistical test
+min_samples = 5         # fewest samples per side the test may use; measure 10 or more
+
+[gate]
+fail_on = "regression"  # regression | inconclusive | never
+low_confidence = "warn" # warn | fail: what a regression without statistical backing does
+
+[environment]
+must_match = ["os", "arch", "cpu"]
+
+# A build produces one size, always the same, so one sample is all there is.
+# r8n still reports low confidence, but here that is enough to fail.
+[[metric]]
+benchmark = "app/*"
+metric = "size"
+threshold = "1%"
+low_confidence = "fail"
+
+[[metric]]
+metric = "peak_memory"
+threshold = "10%"
+min_abs_change = 1.0    # MB; ignore smaller changes, whatever the percentage
+
+[[metric]]
+benchmark = "legacy/*"
+ignore = true

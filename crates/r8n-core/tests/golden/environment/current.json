@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "revision": null,
+  "branch": null,
+  "environment": {"os": "linux", "cpu": "Intel Xeon 8370C", "rustc": "1.94"},
+  "measurements": [
+    {"benchmark": "abs/beyond", "metric": "slack", "unit": "ns", "direction": "higher_is_better", "samples": [-0.17]},
+    {"benchmark": "abs/within", "metric": "slack", "unit": "ns", "direction": "higher_is_better", "samples": [0.02]},
+    {"benchmark": "abs/tested", "metric": "slack", "unit": "ns", "direction": "higher_is_better", "samples": [-0.17, -0.16, -0.18, -0.165, -0.175]}
+  ]
+}

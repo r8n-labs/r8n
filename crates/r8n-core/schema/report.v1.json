@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/r8n-labs/r8n/blob/main/crates/r8n-core/schema/report.v1.json",
+  "title": "r8n comparison report (report_version 1)",
+  "description": "Output of `r8n compare --format json`. Consumers must ignore unknown fields and unknown notes[].code values: adding them is not a breaking change. Removing or renaming a field, or changing its meaning, bumps report_version.",
+  "type": "object",
+  "required": ["report_version", "r8n_version", "baseline", "current", "comparability", "results", "summary", "gate"],
+  "properties": {
+    "report_version": { "const": 1 },
+    "r8n_version": { "type": "string" },
+    "baseline": { "$ref": "#/$defs/run_info" },
+    "current": { "$ref": "#/$defs/run_info" },
+    "comparability": {
+      "type": "object",
+      "description": "Whether the runs can be compared fairly, judged on the must_match environment keys.",
+      "required": ["status", "must_match", "differences", "unchecked", "other_differences"],
+      "properties": {
+        "status": { "$ref": "#/$defs/comparability_status" },
+        "must_match": { "type": "array", "items": { "type": "string" } },
+        "differences": {
+          "type": "array",
+          "description": "must_match keys present on both sides with different values.",
+          "items": { "$ref": "#/$defs/env_difference" }
+        },
+        "unchecked": {
+          "type": "array",
+          "description": "must_match keys missing on at least one side.",
+          "items": { "type": "string" }
+        },
+        "other_differences": {
+          "type": "array",
+          "description": "Other keys that differ. Informational; they do not affect status.",
+          "items": { "$ref": "#/$defs/env_difference" }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "description": "One entry per (benchmark, metric) in either run, sorted by benchmark then metric.",
+      "items": { "$ref": "#/$defs/result" }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "regression", "improvement", "unchanged", "inconclusive", "missing", "new", "invalid", "ignored"],
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "gate": {
+      "type": "object",
+      "description": "The CI decision. Separate from the verdicts: a different policy changes only this object.",
+      "required": ["fail_on", "low_confidence", "passed", "failing", "warned"],
+      "properties": {
+        "fail_on": { "enum": ["regression", "inconclusive", "never"] },
+        "low_confidence": { "enum": ["fail", "warn"] },
+        "passed": { "type": "boolean" },
+        "failing": { "type": "array", "items": { "$ref": "#/$defs/key" } },
+        "warned": {
+          "type": "array",
+          "description": "Would fail, but confidence is low and low_confidence is warn.",
+          "items": { "$ref": "#/$defs/key" }
+        },
+        "overrides": {
+          "type": "array",
+          "description": "Metrics whose rules set a gate policy different from fail_on and low_confidence above.",
+          "items": {
+            "type": "object",
+            "required": ["benchmark", "metric", "fail_on", "low_confidence"],
+            "properties": {
+              "benchmark": { "type": "string" },
+              "metric": { "type": "string" },
+              "fail_on": { "enum": ["regression", "inconclusive", "never"] },
+              "low_confidence": { "enum": ["fail", "warn"] }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "run_info": {
+      "type": "object",
+      "required": ["revision", "branch", "timestamp", "environment"],
+      "properties": {
+        "revision": { "type": ["string", "null"] },
+        "branch": { "type": ["string", "null"] },
+        "timestamp": { "type": ["string", "null"] },
+        "environment": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "comparability_status": { "enum": ["same", "differs", "unknown"] },
+    "env_difference": {
+      "type": "object",
+      "required": ["key", "baseline", "current"],
+      "properties": {
+        "key": { "type": "string" },
+        "baseline": { "type": "string" },
+        "current": { "type": "string" }
+      }
+    },
+    "key": {
+      "type": "object",
+      "required": ["benchmark", "metric"],
+      "properties": {
+        "benchmark": { "type": "string" },
+        "metric": { "type": "string" }
+      }
+    },
+    "summary_stats": {
+      "type": "object",
+      "required": ["n", "median", "mean", "stddev", "cv", "min", "max"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 1 },
+        "median": { "type": "number" },
+        "mean": { "type": "number" },
+        "stddev": { "type": ["number", "null"], "description": "Sample standard deviation; null when n = 1." },
+        "cv": { "type": ["number", "null"], "description": "stddev / |mean|; null when undefined." },
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
+    },
+    "threshold": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "value", "min_abs_change"],
+          "properties": {
+            "kind": { "const": "relative" },
+            "value": { "type": "number", "minimum": 0, "description": "Reached when the change is at least this large; a shortfall within floating-point rounding of the medians (4 epsilon) counts as reached." },
+            "min_abs_change": { "type": ["number", "null"] }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "absolute" },
+            "value": { "type": "number", "minimum": 0 }
+          }
+        }
+      ]
+    },
+    "result": {
+      "type": "object",
+      "required": ["benchmark", "metric", "unit", "direction", "status", "confidence", "evidence", "baseline", "current", "change", "threshold", "test", "notes"],
+      "properties": {
+        "benchmark": { "type": "string" },
+        "metric": { "type": "string" },
+        "unit": { "type": "string" },
+        "direction": { "enum": ["lower_is_better", "higher_is_better", null] },
+        "status": { "enum": ["regression", "improvement", "unchanged", "inconclusive", "missing", "new", "invalid", "ignored"] },
+        "confidence": {
+          "enum": ["high", "low", "none"],
+          "description": "high needs a significant test and comparable environments; low otherwise for regression/improvement; none when no verdict was made."
+        },
+        "evidence": {
+          "type": "object",
+          "description": "The two sources of doubt behind confidence, reported separately.",
+          "required": ["statistical", "environment"],
+          "properties": {
+            "statistical": { "enum": ["significant", "not_significant", "not_tested"] },
+            "environment": { "$ref": "#/$defs/comparability_status" }
+          }
+        },
+        "baseline": { "oneOf": [{ "$ref": "#/$defs/summary_stats" }, { "type": "null" }] },
+        "current": { "oneOf": [{ "$ref": "#/$defs/summary_stats" }, { "type": "null" }] },
+        "change": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["absolute", "relative"],
+              "properties": {
+                "absolute": { "type": "number", "description": "current median − baseline median." },
+                "relative": { "type": ["number", "null"], "description": "absolute / |baseline median|; null when the baseline median is 0." }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "threshold": { "$ref": "#/$defs/threshold" },
+        "test": {
+          "description": "The test behind evidence.statistical; null when none ran (not_tested).",
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["name", "method", "u", "p_value", "alpha"],
+              "properties": {
+                "name": { "const": "mann_whitney_u" },
+                "method": {
+                  "enum": ["exact", "normal_approximation"],
+                  "description": "exact: no ties and at most 20 samples on each side. normal_approximation: otherwise, with tie and continuity corrections."
+                },
+                "u": { "type": "number", "minimum": 0, "description": "Pairs (baseline, current) in which current is larger, ties counting one half." },
+                "p_value": { "type": "number", "minimum": 0, "maximum": 1, "description": "Two-sided. The chance of a difference this extreme if nothing changed; not the probability of a regression." },
+                "alpha": { "type": "number", "description": "Significant when p_value < alpha." }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "message"],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Known codes: no_samples, unit_mismatch, missing_direction, direction_mismatch, zero_baseline, numeric_overflow, insufficient_samples, environment_differs, median_test_disagree, direction_overridden, high_variance, unstable_relative_change. More may be added."
+              },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

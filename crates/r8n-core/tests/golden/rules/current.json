@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "environment": {"os": "linux", "arch": "x86_64", "cpu": "AMD EPYC 7763"},
+  "measurements": [
+    {"benchmark": "binary/app", "metric": "m", "unit": "B", "direction": "lower_is_better", "samples": [1101005]},
+    {"benchmark": "synth/core", "metric": "m", "unit": "ns", "direction": "lower_is_better", "samples": [-0.17]},
+    {"benchmark": "flaky/net", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [90]},
+    {"benchmark": "latency", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [96, 105, 110, 115, 120]},
+    {"benchmark": "plain/on-the-threshold", "metric": "m", "unit": "ms", "direction": "lower_is_better", "samples": [0.84]}
+  ]
+}

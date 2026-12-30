@@ -1,0 +1,795 @@
+{
+  "baseline": {
+    "branch": "main",
+    "environment": {
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763",
+      "os": "linux"
+    },
+    "revision": "a1b2c3d",
+    "timestamp": null
+  },
+  "comparability": {
+    "differences": [],
+    "must_match": [
+      "os",
+      "arch",
+      "cpu"
+    ],
+    "other_differences": [],
+    "status": "same",
+    "unchecked": []
+  },
+  "current": {
+    "branch": null,
+    "environment": {
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763",
+      "os": "linux"
+    },
+    "revision": "3f2a9c1",
+    "timestamp": null
+  },
+  "gate": {
+    "fail_on": "regression",
+    "failing": [
+      {
+        "benchmark": "regression/high",
+        "metric": "m"
+      },
+      {
+        "benchmark": "regression/higher-is-better",
+        "metric": "m"
+      }
+    ],
+    "low_confidence": "warn",
+    "overrides": [],
+    "passed": false,
+    "warned": [
+      {
+        "benchmark": "regression/low-few-samples",
+        "metric": "m"
+      }
+    ]
+  },
+  "r8n_version": "<version>",
+  "report_version": 1,
+  "results": [
+    {
+      "baseline": {
+        "cv": 0.005914457326046021,
+        "max": 197.3,
+        "mean": 195.94,
+        "median": 196.0,
+        "min": 194.5,
+        "n": 5,
+        "stddev": 1.1588787684654573
+      },
+      "benchmark": "improvement/high",
+      "change": {
+        "absolute": -14.199999999999989,
+        "relative": -0.07244897959183667
+      },
+      "confidence": "high",
+      "current": {
+        "cv": 0.004457968738332202,
+        "max": 183.1,
+        "mean": 181.96,
+        "median": 181.8,
+        "min": 180.9,
+        "n": 5,
+        "stddev": 0.8111719916269275
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "significant"
+      },
+      "metric": "m",
+      "notes": [],
+      "status": "improvement",
+      "test": {
+        "alpha": 0.05,
+        "method": "exact",
+        "name": "mann_whitney_u",
+        "p_value": 0.007936507936507936,
+        "u": 0.0
+      },
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": 0.11534671426320141,
+        "max": 118.0,
+        "mean": 103.19999999999999,
+        "median": 100.0,
+        "min": 90.0,
+        "n": 5,
+        "stddev": 11.903780911962384
+      },
+      "benchmark": "inconclusive/noisy",
+      "change": {
+        "absolute": 10.0,
+        "relative": 0.1
+      },
+      "confidence": "none",
+      "current": {
+        "cv": 0.08477499495262356,
+        "max": 120.0,
+        "mean": 109.2,
+        "median": 110.0,
+        "min": 96.0,
+        "n": 5,
+        "stddev": 9.257429448826493
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_significant"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "high_variance",
+          "message": "baseline cv 11.5% is more than half the 5.0% threshold; noise alone may cross it"
+        },
+        {
+          "code": "high_variance",
+          "message": "current cv 8.5% is more than half the 5.0% threshold; noise alone may cross it"
+        }
+      ],
+      "status": "inconclusive",
+      "test": {
+        "alpha": 0.05,
+        "method": "exact",
+        "name": "mann_whitney_u",
+        "p_value": 0.42063492063492064,
+        "u": 17.0
+      },
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": 0.35201226588554513,
+        "max": 200.0,
+        "mean": 145.0,
+        "median": 100.0,
+        "min": 100.0,
+        "n": 20,
+        "stddev": 51.04177855340404
+      },
+      "benchmark": "inconclusive/shape-change",
+      "change": {
+        "absolute": 6.0,
+        "relative": 0.06
+      },
+      "confidence": "none",
+      "current": {
+        "cv": 0.3537549008651767,
+        "max": 106.0,
+        "mean": 80.79999999999998,
+        "median": 106.0,
+        "min": 50.0,
+        "n": 20,
+        "stddev": 28.58339598990627
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "significant"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "high_variance",
+          "message": "baseline cv 35.2% is more than half the 5.0% threshold; noise alone may cross it"
+        },
+        {
+          "code": "high_variance",
+          "message": "current cv 35.4% is more than half the 5.0% threshold; noise alone may cross it"
+        },
+        {
+          "code": "median_test_disagree",
+          "message": "the median moved one way but the samples as a whole moved the other; the distribution changed shape, look at the raw samples"
+        }
+      ],
+      "status": "inconclusive",
+      "test": {
+        "alpha": 0.05,
+        "method": "normal_approximation",
+        "name": "mann_whitney_u",
+        "p_value": 0.028193641385758195,
+        "u": 121.0
+      },
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": 100.0,
+        "mean": 100.0,
+        "median": 100.0,
+        "min": 100.0,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "invalid/direction-conflict",
+      "change": {
+        "absolute": 50.0,
+        "relative": 0.5
+      },
+      "confidence": "none",
+      "current": {
+        "cv": null,
+        "max": 150.0,
+        "mean": 150.0,
+        "median": 150.0,
+        "min": 150.0,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": null,
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "direction_mismatch",
+          "message": "baseline says lower_is_better but current says higher_is_better"
+        }
+      ],
+      "status": "invalid",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": 100.0,
+        "mean": 100.0,
+        "median": 100.0,
+        "min": 100.0,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "invalid/no-direction",
+      "change": {
+        "absolute": 50.0,
+        "relative": 0.5
+      },
+      "confidence": "none",
+      "current": {
+        "cv": null,
+        "max": 150.0,
+        "mean": 150.0,
+        "median": 150.0,
+        "min": 150.0,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": null,
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "missing_direction",
+          "message": "neither run says whether lower or higher is better; r8n does not guess"
+        }
+      ],
+      "status": "invalid",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": -1.7e+308,
+        "mean": -1.7e+308,
+        "median": -1.7e+308,
+        "min": -1.7e+308,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "invalid/overflow",
+      "change": null,
+      "confidence": "none",
+      "current": {
+        "cv": null,
+        "max": 1.7e+308,
+        "mean": 1.7e+308,
+        "median": 1.7e+308,
+        "min": 1.7e+308,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": null,
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "numeric_overflow",
+          "message": "the difference of the medians is too large to represent"
+        }
+      ],
+      "status": "invalid",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "x"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": 100.0,
+        "mean": 100.0,
+        "median": 100.0,
+        "min": 100.0,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "invalid/unit",
+      "change": null,
+      "confidence": "none",
+      "current": {
+        "cv": null,
+        "max": 0.1,
+        "mean": 0.1,
+        "median": 0.1,
+        "min": 0.1,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": null,
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "unit_mismatch",
+          "message": "baseline unit \"ms\" differs from current unit \"s\"; r8n does not convert units"
+        }
+      ],
+      "status": "invalid",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "invalid/zero-baseline",
+      "change": {
+        "absolute": 3.0,
+        "relative": null
+      },
+      "confidence": "none",
+      "current": {
+        "cv": null,
+        "max": 3.0,
+        "mean": 3.0,
+        "median": 3.0,
+        "min": 3.0,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "zero_baseline",
+          "message": "baseline median is 0, so a relative change is undefined; use an absolute threshold for this metric"
+        }
+      ],
+      "status": "invalid",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "count"
+    },
+    {
+      "baseline": {
+        "cv": 0.004987531172069809,
+        "max": 40.3,
+        "mean": 40.099999999999994,
+        "median": 40.1,
+        "min": 39.9,
+        "n": 3,
+        "stddev": 0.1999999999999993
+      },
+      "benchmark": "missing",
+      "change": null,
+      "confidence": "none",
+      "current": null,
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [],
+      "status": "missing",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": null,
+      "benchmark": "new",
+      "change": null,
+      "confidence": "none",
+      "current": {
+        "cv": null,
+        "max": 12.5,
+        "mean": 12.5,
+        "median": 12.5,
+        "min": 12.5,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": null,
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [],
+      "status": "new",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": 0.004457968738332202,
+        "max": 183.1,
+        "mean": 181.96,
+        "median": 181.8,
+        "min": 180.9,
+        "n": 5,
+        "stddev": 0.8111719916269275
+      },
+      "benchmark": "regression/high",
+      "change": {
+        "absolute": 14.199999999999989,
+        "relative": 0.07810781078107804
+      },
+      "confidence": "high",
+      "current": {
+        "cv": 0.005914457326046021,
+        "max": 197.3,
+        "mean": 195.94,
+        "median": 196.0,
+        "min": 194.5,
+        "n": 5,
+        "stddev": 1.1588787684654573
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "significant"
+      },
+      "metric": "m",
+      "notes": [],
+      "status": "regression",
+      "test": {
+        "alpha": 0.05,
+        "method": "exact",
+        "name": "mann_whitney_u",
+        "p_value": 0.007936507936507936,
+        "u": 25.0
+      },
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": 0.005914457326046021,
+        "max": 197.3,
+        "mean": 195.94,
+        "median": 196.0,
+        "min": 194.5,
+        "n": 5,
+        "stddev": 1.1588787684654573
+      },
+      "benchmark": "regression/higher-is-better",
+      "change": {
+        "absolute": -14.199999999999989,
+        "relative": -0.07244897959183667
+      },
+      "confidence": "high",
+      "current": {
+        "cv": 0.004457968738332202,
+        "max": 183.1,
+        "mean": 181.96,
+        "median": 181.8,
+        "min": 180.9,
+        "n": 5,
+        "stddev": 0.8111719916269275
+      },
+      "direction": "higher_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "significant"
+      },
+      "metric": "m",
+      "notes": [],
+      "status": "regression",
+      "test": {
+        "alpha": 0.05,
+        "method": "exact",
+        "name": "mann_whitney_u",
+        "p_value": 0.007936507936507936,
+        "u": 0.0
+      },
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "req/s"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": 100.0,
+        "mean": 100.0,
+        "median": 100.0,
+        "min": 100.0,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "regression/low-few-samples",
+      "change": {
+        "absolute": 10.0,
+        "relative": 0.1
+      },
+      "confidence": "low",
+      "current": {
+        "cv": null,
+        "max": 110.0,
+        "mean": 110.0,
+        "median": 110.0,
+        "min": 110.0,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "insufficient_samples",
+          "message": "1 baseline and 1 current samples; a statistical test needs 5 on each side, so this is judged by threshold only"
+        }
+      ],
+      "status": "regression",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": 81.2,
+        "mean": 81.2,
+        "median": 81.2,
+        "min": 81.2,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "unchanged/no-test",
+      "change": {
+        "absolute": 0.7999999999999972,
+        "relative": 0.009852216748768438
+      },
+      "confidence": "none",
+      "current": {
+        "cv": null,
+        "max": 82.0,
+        "mean": 82.0,
+        "median": 82.0,
+        "min": 82.0,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [],
+      "status": "unchanged",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "MB"
+    },
+    {
+      "baseline": {
+        "cv": 0.0015779828643555014,
+        "max": 100.4,
+        "mean": 100.19999999999999,
+        "median": 100.2,
+        "min": 100.0,
+        "n": 5,
+        "stddev": 0.15811388300842122
+      },
+      "benchmark": "unchanged/significant-but-small",
+      "change": {
+        "absolute": 1.0,
+        "relative": 0.00998003992015968
+      },
+      "confidence": "none",
+      "current": {
+        "cv": 0.0015623901483045575,
+        "max": 101.4,
+        "mean": 101.2,
+        "median": 101.2,
+        "min": 101.0,
+        "n": 5,
+        "stddev": 0.15811388300842122
+      },
+      "direction": "lower_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "significant"
+      },
+      "metric": "m",
+      "notes": [],
+      "status": "unchanged",
+      "test": {
+        "alpha": 0.05,
+        "method": "exact",
+        "name": "mann_whitney_u",
+        "p_value": 0.007936507936507936,
+        "u": 25.0
+      },
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ms"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": -0.02,
+        "mean": -0.02,
+        "median": -0.02,
+        "min": -0.02,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "unstable/sign-change",
+      "change": {
+        "absolute": 0.05,
+        "relative": 2.5
+      },
+      "confidence": "low",
+      "current": {
+        "cv": null,
+        "max": 0.03,
+        "mean": 0.03,
+        "median": 0.03,
+        "min": 0.03,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "higher_is_better",
+      "evidence": {
+        "environment": "same",
+        "statistical": "not_tested"
+      },
+      "metric": "m",
+      "notes": [
+        {
+          "code": "unstable_relative_change",
+          "message": "the median changed sign (-0.02 → 0.03); a relative change means little here, consider an absolute threshold"
+        },
+        {
+          "code": "insufficient_samples",
+          "message": "1 baseline and 1 current samples; a statistical test needs 5 on each side, so this is judged by threshold only"
+        }
+      ],
+      "status": "improvement",
+      "test": null,
+      "threshold": {
+        "kind": "relative",
+        "min_abs_change": null,
+        "value": 0.05
+      },
+      "unit": "ns"
+    }
+  ],
+  "summary": {
+    "ignored": 0,
+    "improvement": 2,
+    "inconclusive": 2,
+    "invalid": 5,
+    "missing": 1,
+    "new": 1,
+    "regression": 3,
+    "total": 16,
+    "unchanged": 2
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "baseline": {
+    "branch": null,
+    "environment": {
+      "cpu": "AMD EPYC 7763",
+      "os": "linux",
+      "rustc": "1.93"
+    },
+    "revision": null,
+    "timestamp": null
+  },
+  "comparability": {
+    "differences": [
+      {
+        "baseline": "AMD EPYC 7763",
+        "current": "Intel Xeon 8370C",
+        "key": "cpu"
+      }
+    ],
+    "must_match": [
+      "os",
+      "arch",
+      "cpu"
+    ],
+    "other_differences": [
+      {
+        "baseline": "1.93",
+        "current": "1.94",
+        "key": "rustc"
+      }
+    ],
+    "status": "differs",
+    "unchecked": [
+      "arch"
+    ]
+  },
+  "current": {
+    "branch": null,
+    "environment": {
+      "cpu": "Intel Xeon 8370C",
+      "os": "linux",
+      "rustc": "1.94"
+    },
+    "revision": null,
+    "timestamp": null
+  },
+  "gate": {
+    "fail_on": "regression",
+    "failing": [],
+    "low_confidence": "warn",
+    "overrides": [],
+    "passed": true,
+    "warned": [
+      {
+        "benchmark": "abs/beyond",
+        "metric": "slack"
+      },
+      {
+        "benchmark": "abs/tested",
+        "metric": "slack"
+      }
+    ]
+  },
+  "r8n_version": "<version>",
+  "report_version": 1,
+  "results": [
+    {
+      "baseline": {
+        "cv": null,
+        "max": -0.02,
+        "mean": -0.02,
+        "median": -0.02,
+        "min": -0.02,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "abs/beyond",
+      "change": {
+        "absolute": -0.15000000000000002,
+        "relative": -7.500000000000001
+      },
+      "confidence": "low",
+      "current": {
+        "cv": null,
+        "max": -0.17,
+        "mean": -0.17,
+        "median": -0.17,
+        "min": -0.17,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "higher_is_better",
+      "evidence": {
+        "environment": "differs",
+        "statistical": "not_tested"
+      },
+      "metric": "slack",
+      "notes": [
+        {
+          "code": "insufficient_samples",
+          "message": "1 baseline and 1 current samples; a statistical test needs 5 on each side, so this is judged by threshold only"
+        },
+        {
+          "code": "environment_differs",
+          "message": "the runs differ in environment (see comparability); the change may come from the machine, not the code"
+        }
+      ],
+      "status": "regression",
+      "test": null,
+      "threshold": {
+        "kind": "absolute",
+        "value": 0.05
+      },
+      "unit": "ns"
+    },
+    {
+      "baseline": {
+        "cv": 0.3952847075210474,
+        "max": -0.01,
+        "mean": -0.02,
+        "median": -0.02,
+        "min": -0.03,
+        "n": 5,
+        "stddev": 0.007905694150420948
+      },
+      "benchmark": "abs/tested",
+      "change": {
+        "absolute": -0.15000000000000002,
+        "relative": -7.500000000000001
+      },
+      "confidence": "low",
+      "current": {
+        "cv": 0.04650408323777025,
+        "max": -0.16,
+        "mean": -0.17,
+        "median": -0.17,
+        "min": -0.18,
+        "n": 5,
+        "stddev": 0.007905694150420943
+      },
+      "direction": "higher_is_better",
+      "evidence": {
+        "environment": "differs",
+        "statistical": "significant"
+      },
+      "metric": "slack",
+      "notes": [
+        {
+          "code": "environment_differs",
+          "message": "the runs differ in environment (see comparability); the change may come from the machine, not the code"
+        }
+      ],
+      "status": "regression",
+      "test": {
+        "alpha": 0.05,
+        "method": "exact",
+        "name": "mann_whitney_u",
+        "p_value": 0.007936507936507936,
+        "u": 0.0
+      },
+      "threshold": {
+        "kind": "absolute",
+        "value": 0.05
+      },
+      "unit": "ns"
+    },
+    {
+      "baseline": {
+        "cv": null,
+        "max": 0.01,
+        "mean": 0.01,
+        "median": 0.01,
+        "min": 0.01,
+        "n": 1,
+        "stddev": null
+      },
+      "benchmark": "abs/within",
+      "change": {
+        "absolute": 0.01,
+        "relative": 1.0
+      },
+      "confidence": "none",
+      "current": {
+        "cv": null,
+        "max": 0.02,
+        "mean": 0.02,
+        "median": 0.02,
+        "min": 0.02,
+        "n": 1,
+        "stddev": null
+      },
+      "direction": "higher_is_better",
+      "evidence": {
+        "environment": "differs",
+        "statistical": "not_tested"
+      },
+      "metric": "slack",
+      "notes": [],
+      "status": "unchanged",
+      "test": null,
+      "threshold": {
+        "kind": "absolute",
+        "value": 0.05
+      },
+      "unit": "ns"
+    }
+  ],
+  "summary": {
+    "ignored": 0,
+    "improvement": 0,
+    "inconclusive": 0,
+    "invalid": 0,
+    "missing": 0,
+    "new": 0,
+    "regression": 2,
+    "total": 3,
+    "unchanged": 1
+  }
+}

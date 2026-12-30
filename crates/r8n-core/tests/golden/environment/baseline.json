@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "revision": null,
+  "branch": null,
+  "environment": {"os": "linux", "cpu": "AMD EPYC 7763", "rustc": "1.93"},
+  "measurements": [
+    {"benchmark": "abs/beyond", "metric": "slack", "unit": "ns", "direction": "higher_is_better", "samples": [-0.02]},
+    {"benchmark": "abs/within", "metric": "slack", "unit": "ns", "direction": "higher_is_better", "samples": [0.01]},
+    {"benchmark": "abs/tested", "metric": "slack", "unit": "ns", "direction": "higher_is_better", "samples": [-0.02, -0.01, -0.03, -0.015, -0.025]}
+  ]
+}

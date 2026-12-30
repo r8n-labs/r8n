@@ -1,0 +1,30 @@
+[package]
+name = "r8n"
+description = "Detect performance regressions by comparing benchmark results"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories = ["command-line-utilities", "development-tools::profiling"]
+readme = "README.md"
+# Tests and examples use files from the whole repository.
+include = ["/src", "/README.md", "/LICENSE-*"]
+
+[[bin]]
+name = "r8n"
+path = "src/main.rs"
+
+[dependencies]
+r8n-core.workspace = true
+anstream = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json.workspace = true
+toml = { version = "1.2", default-features = false, features = ["parse", "serde", "std"] }
+
+[dev-dependencies]
+assert_cmd = "2.2"
+predicates = "3.1"
+jsonschema = { version = "0.67", default-features = false }
